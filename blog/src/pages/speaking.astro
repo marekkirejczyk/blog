@@ -10,7 +10,7 @@ const stageCount = talks.filter((t) => t.kind !== 'podcast').length;
 const podcastCount = talks.filter((t) => t.kind === 'podcast').length;
 const totalViews = talks.reduce((sum, t) => sum + (t.views ?? 0), 0);
 const firstYear = years[years.length - 1].year;
-const conferences = new Set(talks.filter((t) => t.kind !== 'podcast').map((t) => t.event.replace(/\s*\d{4}$/, ''))).size;
+const conferences = new Set(talks.filter((t) => t.kind !== 'podcast').map((t) => t.event.replace(/\s*·.*$/, '').replace(/\s*(#\d+|\d{4})$/, ''))).size;
 
 const kindLabel: Record<Talk['kind'], string> = { talk: 'Talk', workshop: 'Workshop', podcast: 'Podcast' };
 const thumb = (t: Talk) => t.image ?? (t.youtube ? `/images/talks/${t.youtube}.jpg` : undefined);
@@ -21,7 +21,7 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
     <p class="page-hero__eyebrow">Speaking</p>
     <h1 class="page-hero__title">Talks, workshops & podcasts</h1>
     <p class="page-hero__lede">
-      Twelve years on stage: from agile and pair programming, through Ethereum, smart contract testing and zero
+      Fifteen years on stage: from agile and pair programming, through Ethereum, smart contract testing and zero
       knowledge, to working with AI agents.
     </p>
     <dl class="hero-stats">
