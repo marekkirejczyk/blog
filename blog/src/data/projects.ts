@@ -108,7 +108,7 @@ export const projects: Project[] = [
     tagline: "Build with bricks in the browser, then print it",
     description:
       "A 3D block builder that runs in the browser: pick a colour, snap bricks onto the grid, undo, erase, save your builds and send them to print.",
-    image: "/images/projects/blockprint.jpg",
+    image: "/images/projects/blockprint-build.jpg",
     url: "https://3d.zkmarek.com/",
     stats: [{ value: "3D", label: "in the browser" }],
     tags: ["3D", "Web"],
