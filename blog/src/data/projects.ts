@@ -124,8 +124,8 @@ export const projects: Project[] = [
     url: "https://ethereum-waffle.readthedocs.io/en/latest/",
     links: [{ label: "GitHub", url: "https://github.com/TrueFiEng/Waffle" }],
     stats: [
+      { value: 111339, label: "GitHub repos use it" },
       { value: 18121821, label: "npm downloads" },
-      { value: 2505345, label: "last 12 months" },
       { value: 959, label: "GitHub stars" },
     ],
     tags: ["Solidity", "Testing", "TypeScript"],
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     image: "/images/projects/zkmarek-channel.jpg",
     url: "https://www.youtube.com/@zkmarek",
     stats: [
-      { value: 1040, label: "subscribers" },
+      { value: "1K+", label: "followers" },
       { value: 17400, label: "views" },
       { value: 12, label: "videos" },
     ],
