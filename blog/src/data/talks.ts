@@ -30,15 +30,6 @@ export const talks: Talk[] = [
     image: "/images/talks/going-ai-native.jpg",
   },
   {
-    title: "Unlocking Web Proofs: Composable Private Data Verification",
-    event: "EthCC[8]",
-    date: new Date("2025-07-01"),
-    kind: "talk",
-    location: "Cannes",
-    description:
-      "A 12-minute demo of web proofs: cryptographic tools that let users submit verifiable claims about their web2 data without revealing anything sensitive.",
-  },
-  {
     title: "Next Generation of AI Compute",
     event: "Mother · live stream",
     date: new Date("2025-03-19"),
