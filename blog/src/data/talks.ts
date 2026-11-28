@@ -15,7 +15,7 @@ export interface Talk {
   youtube?: string;
   views?: number;
   deck?: string;
-  /** Event page, linked when there is no recording or deck. */
+  /** Event page: the row link when there is no recording, otherwise linked from the event name. */
   url?: string;
   image?: string;
 }
@@ -147,6 +147,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "8CVfXj-GD3w",
     views: 271,
+    url: "https://warsawjs.com/meetups/74",
   },
   {
     title: "Test-driven live coding of an AMM market",
@@ -168,11 +169,12 @@ export const talks: Talk[] = [
   },
   {
     title: "What I learned running a blockchain software house and two open source projects",
-    event: "WarsawJS",
-    date: new Date("2020-01-08"),
+    event: "WarsawJS Meetup #63",
+    date: new Date("2019-11-13"),
     kind: "talk",
     youtube: "Y7WKcXZMI5g",
     views: 267,
+    url: "https://warsawjs.com/meetups/63",
   },
   {
     title: "Universal Login",
@@ -245,6 +247,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "n_Q5HPGRyes",
     views: 302,
+    url: "https://warsawjs.com/meetups/36",
   },
   {
     title: "Introduction to smart contracts",
@@ -261,6 +264,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "CQj_bQ-87fo",
     views: 157,
+    url: "https://agilebyexample.com/previous-editions/abe16/",
   },
   {
     title: "Pair programming demystified",
@@ -303,7 +307,7 @@ export const talks: Talk[] = [
     location: "Warsaw",
     language: "PL",
     image: "/images/talks/warsawjs-workshop-27.svg",
-    url: "https://crossweb.pl/en/events/warsawjs-workshop-27-tdd-w-praktyce/",
+    url: "https://warsawjs.com/workshops/27",
   },
   {
     title: "Stos technologiczny mózgu",

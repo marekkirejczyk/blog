@@ -41,10 +41,12 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
           {items.map((t) => {
             const img = thumb(t);
             const href = watch(t) ?? t.deck ?? t.url;
-            const Tag = href ? 'a' : 'div';
+            const eventHref = href !== t.url ? t.url : undefined;
+            const ext = { target: '_blank', rel: 'noopener noreferrer' };
             return (
               <li>
-                <Tag class="talk-row" {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <div class={`talk-row${href ? ' talk-row--linked' : ''}`}>
+                  {href && <a class="talk-row__link" href={href} {...ext} aria-label={t.title}></a>}
                   <div class="talk-row__thumb">
                     {img ? <img src={img} alt="" loading="lazy" /> : <span class="talk-row__initial">{t.event.charAt(0)}</span>}
                     {t.youtube && <span class="play play--small" aria-hidden="true">▶</span>}
@@ -57,13 +59,14 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
                     </p>
                     <h3 class="talk-row__title">{t.title}</h3>
                     <p class="talk-row__event">
-                      {t.event}{t.location && ` · ${t.location}`}
+                      {eventHref ? <a class="talk-row__event-link" href={eventHref} {...ext}>{t.event}</a> : t.event}
+                      {t.location && ` · ${t.location}`}
                     </p>
                   </div>
                   {t.views !== undefined && t.views >= 100 && (
                     <span class="talk-row__views">{compactNumber(t.views)}<small>views</small></span>
                   )}
-                </Tag>
+                </div>
               </li>
             );
           })}
@@ -211,6 +214,7 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
   }
 
   .talk-row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 18px;
@@ -220,8 +224,27 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
     transition: background 0.15s;
   }
 
-  a.talk-row:hover {
+  .talk-row--linked:hover {
     background: var(--color-surface-muted);
+  }
+
+  .talk-row__link {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .talk-row__event-link {
+    position: relative;
+    z-index: 1;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
+  }
+
+  .talk-row__event-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
   }
 
   .talk-row__thumb {
