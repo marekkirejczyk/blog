@@ -76,7 +76,7 @@ export const projects: Project[] = [
     group: "hobby",
     tagline: "Short Polish lessons for kids in grades 1–3",
     description:
-      "A YouTube channel with animated lessons for early school years: telling the time, the alphabet, parts of speech, road signs with Ada and Oskar, seasons and Polish traditions. The channel is mostly made by my wife.",
+      "A YouTube channel with animated lessons for early school years: telling the time, the alphabet, parts of speech, road signs with Ada and Oskar, seasons and Polish traditions. I created the channel and the first few videos; my wife has been making it since.",
     image: "/images/projects/oliwia-learns.jpg",
     url: "https://www.youtube.com/@oliwia-learns/",
     stats: [
@@ -120,13 +120,13 @@ export const projects: Project[] = [
     group: "archive",
     tagline: "Sweeter, simpler, faster smart contract testing",
     description:
-      "A library for writing and testing smart contracts with ethers.js: chai matchers, contract mocks, fixtures and fast compilation. Still downloaded millions of times a year.",
+      "For years the default library for testing Ethereum smart contracts. Works with ethers.js: chai matchers, contract mocks, fixtures and fast compilation. Still downloaded millions of times a year.",
     image: "/images/projects/waffle-site.jpg",
     url: "https://ethereum-waffle.readthedocs.io/en/latest/",
     links: [{ label: "GitHub", url: "https://github.com/TrueFiEng/Waffle" }],
     stats: [
-      { value: 111339, label: "GitHub repos use it" },
       { value: 18121821, label: "npm downloads" },
+      { value: 111339, label: "GitHub repos use it" },
       { value: 959, label: "GitHub stars" },
     ],
     tags: ["Solidity", "Testing", "TypeScript"],
@@ -158,8 +158,8 @@ export const projects: Project[] = [
     image: "/images/projects/zkmarek-blobs.jpg",
     url: "https://www.youtube.com/@zkmarek",
     stats: [
-      { value: "1K+", label: "followers" },
       { value: 17400, label: "views" },
+      { value: "1K+", label: "followers" },
       { value: 12, label: "videos" },
     ],
     tags: ["YouTube", "Cryptography", "Ethereum"],
