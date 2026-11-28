@@ -1,0 +1,476 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { talks, type Talk } from '../data/talks';
+import { compactNumber, groupByYear, monthYear } from '../lib/format';
+
+const sorted = [...talks].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const featured = sorted.filter((t) => t.featured);
+const years = groupByYear(sorted, (t) => t.date);
+
+const stageCount = talks.filter((t) => t.kind !== 'podcast').length;
+const podcastCount = talks.filter((t) => t.kind === 'podcast').length;
+const totalViews = talks.reduce((sum, t) => sum + (t.views ?? 0), 0);
+const firstYear = years[years.length - 1].year;
+const conferences = new Set(talks.filter((t) => t.kind !== 'podcast').map((t) => t.event.replace(/\s*\d{4}$/, ''))).size;
+
+const kindLabel: Record<Talk['kind'], string> = { talk: 'Talk', workshop: 'Workshop', podcast: 'Podcast' };
+const thumb = (t: Talk) => t.image ?? (t.youtube ? `/images/talks/${t.youtube}.jpg` : undefined);
+const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.youtube}` : undefined);
+---
+<BaseLayout title="Speaking · zkmarek" description="Talks, workshops and podcasts by Marek Kirejczyk">
+  <section class="page-hero">
+    <p class="page-hero__eyebrow">Speaking</p>
+    <h1 class="page-hero__title">Talks, workshops & podcasts</h1>
+    <p class="page-hero__lede">
+      Twelve years on stage: from agile and pair programming, through Ethereum, smart contract testing and zero
+      knowledge, to working with AI agents.
+    </p>
+    <dl class="hero-stats">
+      <div><dt>talks & workshops</dt><dd>{stageCount}</dd></div>
+      <div><dt>podcasts & interviews</dt><dd>{podcastCount}</dd></div>
+      <div><dt>events & stages</dt><dd>{conferences}</dd></div>
+      <div><dt>views of recordings</dt><dd>{compactNumber(totalViews)}</dd></div>
+      <div><dt>on stage since</dt><dd>{firstYear}</dd></div>
+    </dl>
+  </section>
+
+  <section class="featured" aria-label="Featured talks">
+    {featured.map((t) => {
+      const img = thumb(t);
+      const href = watch(t) ?? t.deck;
+      return (
+        <article class="feature-card">
+          <div class="feature-card__media">
+            {img ? <img src={img} alt="" loading="lazy" /> : (
+              <div class="feature-card__poster" aria-hidden="true">
+                <span>{t.event}</span>
+              </div>
+            )}
+            {t.youtube && <span class="play" aria-hidden="true">▶</span>}
+          </div>
+          <div class="feature-card__body">
+            <p class="talk-meta">
+              <time datetime={t.date.toISOString()}>{monthYear(t.date)}</time>
+              <span>·</span>
+              <span>{t.event}</span>
+              {t.location && <><span>·</span><span>{t.location}</span></>}
+            </p>
+            <h2 class="feature-card__title">{t.title}</h2>
+            {t.description && <p class="feature-card__desc">{t.description}</p>}
+            <div class="talk-links">
+              {t.views !== undefined && <span class="talk-views">{compactNumber(t.views)} views</span>}
+              {href && <a href={href} target="_blank" rel="noopener noreferrer">{t.youtube ? 'Watch ↗' : 'Slides ↗'}</a>}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="timeline" aria-label="All talks by year">
+    {years.map(({ year, items }) => (
+      <div class="year">
+        <h2 class="year__label">{year}</h2>
+        <ol class="year__list">
+          {items.map((t) => {
+            const img = thumb(t);
+            const href = watch(t) ?? t.deck;
+            const Tag = href ? 'a' : 'div';
+            return (
+              <li>
+                <Tag class="talk-row" {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <div class="talk-row__thumb">
+                    {img ? <img src={img} alt="" loading="lazy" /> : <span class="talk-row__initial">{t.event.charAt(0)}</span>}
+                    {t.youtube && <span class="play play--small" aria-hidden="true">▶</span>}
+                  </div>
+                  <div class="talk-row__text">
+                    <p class="talk-meta">
+                      <span class={`kind kind--${t.kind}`}>{kindLabel[t.kind]}</span>
+                      {t.language && <span class="kind">{t.language}</span>}
+                      <time datetime={t.date.toISOString()}>{monthYear(t.date)}</time>
+                    </p>
+                    <h3 class="talk-row__title">{t.title}</h3>
+                    <p class="talk-row__event">
+                      {t.event}{t.location && ` · ${t.location}`}
+                    </p>
+                  </div>
+                  {t.views !== undefined && t.views >= 100 && (
+                    <span class="talk-row__views">{compactNumber(t.views)}<small>views</small></span>
+                  )}
+                </Tag>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <section class="cta">
+    <h2>Want me at your event?</h2>
+    <p>I speak about AI-native engineering, developer tooling, testing and zero-knowledge proofs, in English or Polish.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/kirejczyk/" target="_blank" rel="noopener noreferrer">Get in touch</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero,
+  .featured,
+  .timeline,
+  .cta {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-left: var(--header-pad-x);
+    padding-right: var(--header-pad-x);
+  }
+
+  .page-hero {
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
+
+  .page-hero__eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .page-hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: 8px;
+  }
+
+  .page-hero__lede {
+    max-width: 640px;
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--color-text-secondary);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 32px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .hero-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    padding: 18px 20px;
+    background: var(--color-surface);
+  }
+
+  .hero-stats dd {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .hero-stats dt {
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .feature-card__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--color-accent);
+    overflow: hidden;
+  }
+
+  .feature-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .feature-card__poster {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.18), transparent 45%),
+      linear-gradient(135deg, #142447, #3b4f8a);
+  }
+
+  .feature-card__poster span {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    padding-left: 3px;
+  }
+
+  .play--small {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    font-size: 10px;
+    padding-left: 2px;
+  }
+
+  .feature-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 20px;
+    flex: 1;
+  }
+
+  .feature-card__title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .feature-card__desc {
+    font-size: 14.5px;
+    color: var(--color-text-muted);
+  }
+
+  .talk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--color-text-muted);
+  }
+
+  .talk-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .talk-links a {
+    color: var(--color-accent);
+  }
+
+  .talk-links a:hover {
+    text-decoration: underline;
+  }
+
+  .talk-views {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .timeline {
+    padding-top: 24px;
+  }
+
+  .year {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .year__label {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--color-text-faint);
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+    align-self: start;
+  }
+
+  .year__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .talk-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px;
+    margin: 0 -10px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+
+  a.talk-row:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .talk-row__thumb {
+    position: relative;
+    flex-shrink: 0;
+    width: 160px;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--color-placeholder);
+    display: grid;
+    place-items: center;
+  }
+
+  .talk-row__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .talk-row__initial {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .talk-row__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .talk-row__title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .talk-row__event {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  .talk-row__views {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--color-accent);
+  }
+
+  .talk-row__views small {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  .kind {
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  .kind--workshop {
+    background: #fdf1e3;
+    color: #8a4b0f;
+  }
+
+  .kind--podcast {
+    background: #eee9fb;
+    color: #4b3594;
+  }
+
+  .cta {
+    margin-top: 32px;
+    margin-bottom: 64px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cta h2 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+  }
+
+  .cta p {
+    margin: 8px auto 20px;
+    max-width: 520px;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .featured {
+      grid-template-columns: 1fr;
+    }
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-stats > div:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .year {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .year__label {
+      position: static;
+    }
+    .talk-row__thumb {
+      width: 112px;
+    }
+    .talk-row__views {
+      display: none;
+    }
+  }
+</style>

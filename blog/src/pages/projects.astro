@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { groups, projects, statsAsOf } from '../data/projects';
+import { compactNumber, monthYear } from '../lib/format';
+
+const statValue = (v: number | string) => (typeof v === 'number' ? compactNumber(v) : v);
+---
+<BaseLayout title="Projects · zkmarek" description="Open source tools, hobby projects and archive work by Marek Kirejczyk">
+  <section class="page-hero">
+    <p class="page-hero__eyebrow">Projects</p>
+    <h1 class="page-hero__title">Things I've built</h1>
+    <p class="page-hero__lede">
+      Agent tooling I use every day, a few weekend experiments, and open source libraries from my Ethereum years
+      that are still downloaded millions of times a year.
+    </p>
+  </section>
+
+  {groups.map((group) => (
+    <section class="project-group" aria-labelledby={`group-${group.id}`}>
+      <header class="project-group__header">
+        <h2 id={`group-${group.id}`} class="project-group__title">{group.title}</h2>
+        <p class="project-group__blurb">{group.blurb}</p>
+      </header>
+      <div class="project-grid">
+        {projects.filter((p) => p.group === group.id).map((p, i, list) => (
+          <article class:list={['project-card', { 'project-card--wide': i === 0 && list.length % 2 === 1 }]}>
+            <a class="project-card__shot" href={p.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src={p.image} alt="" loading="lazy" />
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Since {p.since}</span>
+                {p.tags.map((t) => <span class="project-card__tag">{t}</span>)}
+              </div>
+              <h3 class="project-card__name">
+                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+              </h3>
+              <p class="project-card__tagline">{p.tagline}</p>
+              <p class="project-card__desc">{p.description}</p>
+              <dl class="project-card__stats">
+                {p.stats.map((s) => (
+                  <div class="stat">
+                    <dt class="stat__label">{s.label}</dt>
+                    <dd class="stat__value">{statValue(s.value)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div class="project-card__links">
+                <a href={p.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>
+                {p.links?.map((l) => <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <p class="stats-note">Stats from GitHub, npm and YouTube as of {monthYear(statsAsOf)}.</p>
+</BaseLayout>
+
+<style>
+  .page-hero,
+  .project-group,
+  .stats-note {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 var(--header-pad-x);
+  }
+
+  .page-hero {
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+
+  .page-hero__eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .page-hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: 8px;
+  }
+
+  .page-hero__lede {
+    max-width: 640px;
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--color-text-secondary);
+  }
+
+  .project-group {
+    padding-top: 40px;
+  }
+
+  .project-group__header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 24px;
+  }
+
+  .project-group__title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+  }
+
+  .project-group__blurb {
+    font-size: 15px;
+    color: var(--color-text-muted);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-surface);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    box-shadow: 0 8px 28px rgba(20, 36, 71, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .project-card--wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .project-card--wide .project-card__shot {
+    flex: 0 0 55%;
+    aspect-ratio: auto;
+    min-height: 320px;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .project-card__shot {
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: var(--color-placeholder);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .project-card__shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px 22px;
+    flex: 1;
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .project-card__tag {
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .project-card__name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .project-card__name a:hover {
+    color: var(--color-text-muted);
+  }
+
+  .project-card__tagline {
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .project-card__desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  .project-card__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stat__value {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-accent);
+  }
+
+  .stat__label {
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .project-card__links {
+    display: flex;
+    gap: 16px;
+    padding-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .project-card__links a {
+    color: var(--color-accent);
+  }
+
+  .project-card__links a:hover {
+    text-decoration: underline;
+  }
+
+  .stats-note {
+    padding-top: 40px;
+    padding-bottom: 56px;
+    font-size: 13px;
+    color: var(--color-text-faint);
+  }
+
+  @media (max-width: 760px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+    .project-card--wide {
+      flex-direction: column;
+    }
+    .project-card--wide .project-card__shot {
+      flex: none;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .page-hero {
+      padding-top: 36px;
+    }
+  }
+</style>
