@@ -17,6 +17,6 @@
   <path d="M240 63.6 A54 54 0 0 1 240 156.4 A54 54 0 0 1 240 63.6z" fill="#ffffff" fill-opacity="0.9"/>
   <g transform="translate(-31 0)"><path d="M206 92 h30 a8 8 0 0 1 8 8 v14 a8 8 0 0 1 -8 8 h-18 l-10 9 v-9 h-2 a8 8 0 0 1 -8 -8 v-14 a8 8 0 0 1 8 -8z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>
   <path d="M270 100 h30 a8 8 0 0 1 8 8 v14 a8 8 0 0 1 -8 8 h-2 v9 l-10 -9 h-18 a8 8 0 0 1 -8 -8 v-14 a8 8 0 0 1 8 -8z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-  <text x="240" y="208" text-anchor="middle" font-size="27" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Agile Warsaw</text>
+  <text x="240" y="208" text-anchor="middle" font-size="27" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Agile Warsaw #76</text>
   <text x="240" y="238" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#9ff2d6">PANEL · 2014</text>
 </svg>

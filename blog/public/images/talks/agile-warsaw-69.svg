@@ -17,6 +17,6 @@
   <path d="M240 63.6 A54 54 0 0 1 240 156.4 A54 54 0 0 1 240 63.6z" fill="#ffffff" fill-opacity="0.9"/>
   <g transform="translate(-50 0)"><path d="M222 96 a24 24 0 1 1 -4 26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M212 86 l10 12 -14 4" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
   <path d="M290 92 v36 M276 104 l14 -14 14 14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="240" y="208" text-anchor="middle" font-size="27" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Agile Warsaw</text>
-  <text x="240" y="238" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#9ff2d6">MEETUP · 2014</text>
+  <text x="240" y="208" text-anchor="middle" font-size="27" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Agile Warsaw #69</text>
+  <text x="240" y="238" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#9ff2d6">MEETUP · 2013</text>
 </svg>
