@@ -24,9 +24,15 @@ const statValue = (v: number | string) => (typeof v === 'number' ? compactNumber
       <div class="project-grid">
         {projects.filter((p) => p.group === group.id).map((p, i, list) => (
           <article class:list={['project-card', { 'project-card--wide': i === 0 && list.length % 2 === 1 }]}>
-            <a class="project-card__shot" href={p.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img src={p.image} alt="" loading="lazy" />
-            </a>
+            {p.video ? (
+              <div class="project-card__shot">
+                <video src={p.video} poster={p.image} controls playsinline preload="none" aria-label={`${p.name} trailer`}></video>
+              </div>
+            ) : (
+              <a class="project-card__shot" href={p.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <img src={p.image} alt="" loading="lazy" />
+              </a>
+            )}
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span>Since {p.since}</span>
@@ -167,6 +173,13 @@ const statValue = (v: number | string) => (typeof v === 'number' ? compactNumber
     height: 100%;
     object-fit: cover;
     object-position: top center;
+  }
+
+  .project-card__shot video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
   }
 
   .project-card__body {

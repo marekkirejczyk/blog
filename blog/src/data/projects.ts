@@ -16,6 +16,8 @@ export interface Project {
   tagline: string;
   description: string;
   image: string;
+  /** Video shown in place of the image; `image` becomes its poster. */
+  video?: string;
   url: string;
   links?: { label: string; url: string }[];
   stats: ProjectStat[];
@@ -74,7 +76,7 @@ export const projects: Project[] = [
     group: "hobby",
     tagline: "Short Polish lessons for kids in grades 1–3",
     description:
-      "A YouTube channel with animated lessons for early school years: telling the time, the alphabet, parts of speech, road signs with Ada and Oskar, seasons and Polish traditions.",
+      "A YouTube channel with animated lessons for early school years: telling the time, the alphabet, parts of speech, road signs with Ada and Oskar, seasons and Polish traditions. The channel is mostly made by my wife.",
     image: "/images/projects/oliwia-learns.jpg",
     url: "https://www.youtube.com/@oliwia-learns/",
     stats: [
@@ -90,7 +92,8 @@ export const projects: Project[] = [
     tagline: "Time is the only tool you have",
     description:
       "A free first-person puzzle game set in a research facility an hour after its time experiment ruptured. No weapons: six pockets of broken time, each with one rule to turn to your advantage. Made in two days.",
-    image: "/images/projects/annnomaly.jpg",
+    image: "/images/projects/annnomaly-trailer-poster.jpg",
+    video: "https://www.annnomaly.com/media/trailer.mp4",
     url: "https://annnomaly.com/",
     stats: [
       { value: "2 days", label: "to build" },
@@ -117,7 +120,7 @@ export const projects: Project[] = [
     tagline: "Sweeter, simpler, faster smart contract testing",
     description:
       "A library for writing and testing smart contracts with ethers.js: chai matchers, contract mocks, fixtures and fast compilation. Still downloaded millions of times a year.",
-    image: "/images/projects/waffle.jpg",
+    image: "/images/projects/waffle-site.jpg",
     url: "https://ethereum-waffle.readthedocs.io/en/latest/",
     links: [{ label: "GitHub", url: "https://github.com/TrueFiEng/Waffle" }],
     stats: [
@@ -134,7 +137,7 @@ export const projects: Project[] = [
     tagline: "Framework for rapid dapp development",
     description:
       "React hooks for Ethereum dapps: multicall-batched reads, transaction state, wallet connection and testing helpers. Simple, robust, extendable, testable.",
-    image: "/images/projects/usedapp.png",
+    image: "/images/projects/usedapp-site.jpg",
     // usedapp.io now redirects to an unrelated site, so link GitHub instead.
     url: "https://github.com/TrueFiEng/useDApp",
     stats: [
