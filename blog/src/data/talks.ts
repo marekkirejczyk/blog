@@ -118,6 +118,7 @@ export const talks: Talk[] = [
     kind: "podcast",
     youtube: "R-ZV4Cq-1Mk",
     views: 186,
+    image: "/images/talks/trusttoken-ethworks.svg",
   },
   {
     title: "What's new in useDApp and Waffle",
