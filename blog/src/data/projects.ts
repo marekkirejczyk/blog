@@ -50,7 +50,7 @@ export const projects: Project[] = [
     tagline: "Agent skills for the whole life of a change",
     description:
       "Ten skills for Claude Code, Codex, Cursor and other agents: refactor tests to a written standard, explain a repo or PR as a narrated video or slide deck, and take a branch from \"it works\" to merged without babysitting it.",
-    image: "/images/projects/skills.png",
+    image: "/images/projects/skills.svg",
     url: "https://github.com/marekkirejczyk/skills",
     stats: [
       { value: 131, label: "GitHub stars" },
