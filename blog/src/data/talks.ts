@@ -16,7 +16,6 @@ export interface Talk {
   views?: number;
   deck?: string;
   image?: string;
-  featured?: boolean;
 }
 
 export const talks: Talk[] = [
@@ -29,7 +28,6 @@ export const talks: Talk[] = [
     description:
       "From 1.5x to 10x to 100x developer: /goal prompts a machine can check, talking instead of typing, CLI agents running all night, and one prompt that produced a 75-slide deck in 34 minutes.",
     image: "/images/talks/going-ai-native.jpg",
-    featured: true,
   },
   {
     title: "Unlocking Web Proofs: Composable Private Data Verification",
@@ -39,7 +37,6 @@ export const talks: Talk[] = [
     location: "Cannes",
     description:
       "A 12-minute demo of web proofs: cryptographic tools that let users submit verifiable claims about their web2 data without revealing anything sensitive.",
-    featured: true,
   },
   {
     title: "Next Generation of AI Compute",
@@ -225,7 +222,6 @@ export const talks: Talk[] = [
     location: "Warsaw",
     youtube: "6SCxRbvDU3U",
     views: 45519,
-    featured: true,
     description:
       "Separating facts from fiction in an overhyped technology, and a clear view of what blockchain might become.",
   },

@@ -4,7 +4,6 @@ import { talks, type Talk } from '../data/talks';
 import { compactNumber, groupByYear, monthYear } from '../lib/format';
 
 const sorted = [...talks].sort((a, b) => b.date.valueOf() - a.date.valueOf());
-const featured = sorted.filter((t) => t.featured);
 const years = groupByYear(sorted, (t) => t.date);
 
 const stageCount = talks.filter((t) => t.kind !== 'podcast').length;
@@ -32,39 +31,6 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
       <div><dt>views of recordings</dt><dd>{compactNumber(totalViews)}</dd></div>
       <div><dt>on stage since</dt><dd>{firstYear}</dd></div>
     </dl>
-  </section>
-
-  <section class="featured" aria-label="Featured talks">
-    {featured.map((t) => {
-      const img = thumb(t);
-      const href = watch(t) ?? t.deck;
-      return (
-        <article class="feature-card">
-          <div class="feature-card__media">
-            {img ? <img src={img} alt="" loading="lazy" /> : (
-              <div class="feature-card__poster" aria-hidden="true">
-                <span>{t.event}</span>
-              </div>
-            )}
-            {t.youtube && <span class="play" aria-hidden="true">▶</span>}
-          </div>
-          <div class="feature-card__body">
-            <p class="talk-meta">
-              <time datetime={t.date.toISOString()}>{monthYear(t.date)}</time>
-              <span>·</span>
-              <span>{t.event}</span>
-              {t.location && <><span>·</span><span>{t.location}</span></>}
-            </p>
-            <h2 class="feature-card__title">{t.title}</h2>
-            {t.description && <p class="feature-card__desc">{t.description}</p>}
-            <div class="talk-links">
-              {t.views !== undefined && <span class="talk-views">{compactNumber(t.views)} views</span>}
-              {href && <a href={href} target="_blank" rel="noopener noreferrer">{t.youtube ? 'Watch ↗' : 'Slides ↗'}</a>}
-            </div>
-          </div>
-        </article>
-      );
-    })}
   </section>
 
   <section class="timeline" aria-label="All talks by year">
@@ -115,7 +81,6 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
 
 <style>
   .page-hero,
-  .featured,
   .timeline,
   .cta {
     max-width: 1040px;
@@ -184,51 +149,6 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
     color: var(--color-text-muted);
   }
 
-  .featured {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    padding-bottom: 24px;
-  }
-
-  .feature-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .feature-card__media {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--color-accent);
-    overflow: hidden;
-  }
-
-  .feature-card__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .feature-card__poster {
-    display: flex;
-    align-items: flex-end;
-    height: 100%;
-    padding: 20px;
-    background:
-      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.18), transparent 45%),
-      linear-gradient(135deg, #142447, #3b4f8a);
-  }
-
-  .feature-card__poster span {
-    font-family: var(--font-serif);
-    font-size: 30px;
-    font-weight: 700;
-    color: #fff;
-  }
-
   .play {
     position: absolute;
     left: 50%;
@@ -253,25 +173,6 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
     padding-left: 2px;
   }
 
-  .feature-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px 20px 20px;
-    flex: 1;
-  }
-
-  .feature-card__title {
-    font-family: var(--font-serif);
-    font-size: 21px;
-    line-height: 1.25;
-  }
-
-  .feature-card__desc {
-    font-size: 14.5px;
-    color: var(--color-text-muted);
-  }
-
   .talk-meta {
     display: flex;
     flex-wrap: wrap;
@@ -279,29 +180,6 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
     gap: 6px;
     font-size: 12.5px;
     color: var(--color-text-muted);
-  }
-
-  .talk-links {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: auto;
-    padding-top: 8px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .talk-links a {
-    color: var(--color-accent);
-  }
-
-  .talk-links a:hover {
-    text-decoration: underline;
-  }
-
-  .talk-views {
-    color: var(--color-text-muted);
-    font-weight: 400;
   }
 
   .timeline {
@@ -447,9 +325,6 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
   }
 
   @media (max-width: 900px) {
-    .featured {
-      grid-template-columns: 1fr;
-    }
     .hero-stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
