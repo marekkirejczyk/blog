@@ -285,13 +285,6 @@ export const talks: Talk[] = [
     views: 128,
   },
   {
-    title: "Schnorr signature validation with 3k gas",
-    event: "zkWarsaw Meetup 11",
-    date: new Date("2023-12-12"),
-    kind: "talk",
-    location: "Warsaw",
-  },
-  {
     title: "Universal Login SDK",
     event: "Ethereum Meetup Poland",
     date: new Date("2019-07-04"),
