@@ -15,6 +15,8 @@ export interface Talk {
   youtube?: string;
   views?: number;
   deck?: string;
+  /** Event page, linked when there is no recording or deck. */
+  url?: string;
   image?: string;
 }
 
@@ -290,6 +292,8 @@ export const talks: Talk[] = [
     date: new Date("2019-07-04"),
     kind: "talk",
     location: "Warsaw",
+    image: "/images/talks/ethereum-meetup-2019.svg",
+    url: "https://crossweb.pl/en/events/ethereum-meetup-poland-lipiec-2019/",
   },
   {
     title: "TDD w praktyce",
@@ -298,6 +302,8 @@ export const talks: Talk[] = [
     kind: "workshop",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/warsawjs-workshop-27.svg",
+    url: "https://crossweb.pl/en/events/warsawjs-workshop-27-tdd-w-praktyce/",
   },
   {
     title: "Rozwój osobisty: czego nauczyłem się przez 10 lat",
@@ -306,6 +312,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/agile-warsaw-151.svg",
+    url: "https://crossweb.pl/en/events/151-agile-warsaw/",
   },
   {
     title: "Learn how to develop smart contracts",
@@ -313,6 +321,8 @@ export const talks: Talk[] = [
     date: new Date("2018-04-07"),
     kind: "workshop",
     location: "Warsaw",
+    image: "/images/talks/ethworkshops-2018.svg",
+    url: "https://crossweb.pl/en/events/ethworkshops-learn-how-to-develop-smart-contracts-2018/",
   },
   {
     title: "Tokeny Ethereum",
@@ -321,6 +331,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/blockchain-dev-warsaw-2.svg",
+    url: "https://crossweb.pl/en/events/bdw22/",
   },
   {
     title: "Truly Agile Company",
@@ -329,6 +341,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/agile-warsaw-110.svg",
+    url: "https://crossweb.pl/en/events/agile-warsaw-110/",
   },
   {
     title: "Scaling Scrum with LeSS",
@@ -345,6 +359,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/agile-warsaw-2014-10.svg",
+    url: "https://crossweb.pl/en/event-series/agile-warsaw/",
   },
   {
     title: "Game changers: seven years of agile",
@@ -353,6 +369,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Kraków",
     language: "PL",
+    image: "/images/talks/ale-krakow-2014.svg",
+    url: "https://crossweb.pl/en/events/ale-krakow-september-2014/",
   },
   {
     title: "Jak zrobić hackathon: historie z życia wzięte",
@@ -361,6 +379,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/agile-warsaw-2014-04.svg",
+    url: "https://crossweb.pl/en/events/zrobic-hackaton-historie-zycia-wziete/",
   },
   {
     title: "Agile tylnymi drzwiami",
@@ -369,6 +389,8 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     language: "PL",
+    image: "/images/talks/agile-warsaw-2014-01.svg",
+    url: "https://crossweb.pl/en/events/agile-tylnymi-drzwiami/",
   },
   {
     title: "Visibility, feedback, continuous integration and fun",
@@ -376,6 +398,8 @@ export const talks: Talk[] = [
     date: new Date("2012-10-04"),
     kind: "talk",
     location: "Warsaw",
+    image: "/images/talks/agilebyexample-2012.svg",
+    url: "https://crossweb.pl/en/events/agile-by-example-2012/",
   },
   {
     title: "Rebuilding an agile team",
@@ -383,5 +407,7 @@ export const talks: Talk[] = [
     date: new Date("2011-09-15"),
     kind: "talk",
     location: "Warsaw",
+    image: "/images/talks/agilebyexample-2011.svg",
+    url: "https://crossweb.pl/en/events/agile-by-example-2011/",
   },
 ];

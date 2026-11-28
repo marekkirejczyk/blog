@@ -40,7 +40,7 @@ const watch = (t: Talk) => (t.youtube ? `https://www.youtube.com/watch?v=${t.you
         <ol class="year__list">
           {items.map((t) => {
             const img = thumb(t);
-            const href = watch(t) ?? t.deck;
+            const href = watch(t) ?? t.deck ?? t.url;
             const Tag = href ? 'a' : 'div';
             return (
               <li>
