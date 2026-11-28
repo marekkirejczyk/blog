@@ -30,6 +30,7 @@ export const talks: Talk[] = [
     description:
       "From 1.5x to 10x to 100x developer: /goal prompts a machine can check, talking instead of typing, CLI agents running all night, and one prompt that produced a 75-slide deck in 34 minutes.",
     image: "/images/talks/going-ai-native.jpg",
+    url: "https://cloudonair.withgoogle.com/events/google-cloud-summit-poland-2026",
   },
   {
     title: "Next Generation of AI Compute",
@@ -67,6 +68,7 @@ export const talks: Talk[] = [
     views: 280,
     description:
       "Techniques that make teams faster and are often lost amid scrum ceremonies and docker containers.",
+    url: "https://confrontjs.pl/",
   },
   {
     title: "Rapid dapp development with useDApp",
@@ -76,6 +78,7 @@ export const talks: Talk[] = [
     location: "Berlin",
     youtube: "AyE9NQCVdJE",
     views: 22,
+    url: "https://dappcon.io/",
   },
   {
     title: "Zero knowledge okiem programistów",
@@ -122,6 +125,7 @@ export const talks: Talk[] = [
     views: 403,
     description:
       "The newest developments in Waffle and useDApp for smart contract and dapp developers.",
+    url: "https://smartcon.chain.link/",
   },
   {
     title: "Introduction to blockchain",
@@ -130,6 +134,7 @@ export const talks: Talk[] = [
     kind: "workshop",
     youtube: "EUdlWbj0PD8",
     views: 1028,
+    url: "https://www.ethwarsaw.dev/",
   },
   {
     title: "Dokąd zmierza rynek kryptowalut",
@@ -183,6 +188,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "YEtQAbw7TYo",
     views: 80,
+    url: "https://www.edcon.io/",
   },
   {
     title: "Universal Login",
@@ -200,6 +206,7 @@ export const talks: Talk[] = [
     language: "PL",
     youtube: "BAJo4pNzkdU",
     views: 271,
+    url: "https://bithub.pl/",
   },
   {
     title: "Universal Logins",
@@ -209,6 +216,7 @@ export const talks: Talk[] = [
     location: "Denver",
     youtube: "AhcPKjz1GXA",
     views: 298,
+    url: "https://ethdenver.com/",
   },
   {
     title: "Will blockchain change everything or nothing?",
@@ -231,6 +239,7 @@ export const talks: Talk[] = [
     views: 188,
     description:
       "A pragmatic look at the programmable blockchain, tokenization and a permissionless future.",
+    url: "https://infoshare.pl/",
   },
   {
     title: "Introduction to Ethereum with Ethereum.rb",
@@ -239,6 +248,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "K-E3zREthPk",
     views: 326,
+    url: "https://wrug.eu/",
   },
   {
     title: "JS meets blockchain",
@@ -273,6 +283,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "y_khPis5d4s",
     views: 603,
+    url: "https://agilebyexample.com/previous-editions/",
   },
   {
     title: "Pair programming demystified",
@@ -281,6 +292,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "l2DgjQie8Uc",
     views: 106,
+    url: "https://wrug.eu/",
   },
   {
     title: "Agile game changers",
@@ -289,6 +301,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "B2UXl5rxA_w",
     views: 128,
+    url: "https://agilebyexample.com/previous-editions/",
   },
   {
     title: "Universal Login SDK",
@@ -355,6 +368,7 @@ export const talks: Talk[] = [
     kind: "talk",
     youtube: "CQ1oPV-oxgE",
     views: 137,
+    url: "https://agilebyexample.com/previous-editions/",
   },
   {
     title: "Game changers: seven years of agile",
@@ -374,7 +388,7 @@ export const talks: Talk[] = [
     location: "Kraków",
     language: "PL",
     image: "/images/talks/ale-krakow-2014.svg",
-    url: "https://crossweb.pl/en/events/ale-krakow-september-2014/",
+    url: "https://www.alekrakow.com/",
   },
   {
     title: "Jak zrobić hackathon: historie z życia wzięte",
@@ -403,7 +417,7 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     image: "/images/talks/agilebyexample-2012.svg",
-    url: "https://crossweb.pl/en/events/agile-by-example-2012/",
+    url: "https://agilebyexample.com/previous-editions/",
   },
   {
     title: "Rebuilding an agile team",
@@ -412,7 +426,7 @@ export const talks: Talk[] = [
     kind: "talk",
     location: "Warsaw",
     image: "/images/talks/agilebyexample-2011.svg",
-    url: "https://crossweb.pl/en/events/agile-by-example-2011/",
+    url: "https://agilebyexample.com/previous-editions/",
   },
   {
     title: "Relacja z Lean Startup Conference",
