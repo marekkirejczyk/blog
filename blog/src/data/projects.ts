@@ -65,7 +65,7 @@ export const projects: Project[] = [
     tagline: "A browser MCP server that signs in with 1Password",
     description:
       "Drives your real Chrome or Brave profile, with your cookies and extensions, and fills logins through the 1Password extension or CLI. Secrets never reach the model.",
-    image: "/images/projects/1password-browser-mcp.png",
+    image: "/images/projects/1password-browser-mcp.svg",
     url: "https://github.com/marekkirejczyk/1password-browser-mcp",
     stats: [{ value: "MCP", label: "server" }],
     tags: ["MCP", "1Password", "TypeScript"],
@@ -80,6 +80,7 @@ export const projects: Project[] = [
     image: "/images/projects/oliwia-learns.jpg",
     url: "https://www.youtube.com/@oliwia-learns/",
     stats: [
+      { value: 2821, label: "views" },
       { value: 26, label: "videos" },
       { value: 14, label: "shorts" },
     ],
@@ -99,7 +100,7 @@ export const projects: Project[] = [
       { value: "2 days", label: "to build" },
       { value: 3, label: "platforms" },
     ],
-    tags: ["Game", "macOS", "Windows", "Linux"],
+    tags: ["Game", "Godot 4", "macOS", "Windows", "Linux"],
     since: "2026",
   },
   {
@@ -108,7 +109,7 @@ export const projects: Project[] = [
     tagline: "Build with bricks in the browser, then print it",
     description:
       "A 3D block builder that runs in the browser: pick a colour, snap bricks onto the grid, undo, erase, save your builds and send them to print.",
-    image: "/images/projects/blockprint-build.jpg",
+    image: "/images/projects/blockprint-rocket.jpg",
     url: "https://3d.zkmarek.com/",
     stats: [{ value: "3D", label: "in the browser" }],
     tags: ["3D", "Web"],
