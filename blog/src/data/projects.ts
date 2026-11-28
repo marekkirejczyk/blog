@@ -154,7 +154,7 @@ export const projects: Project[] = [
     tagline: "Cryptography behind Ethereum, animated",
     description:
       "An explainer series that builds intuition from elliptic curves and ECDSA through trusted setups and KZG commitments to blobs, Merkle Patricia tries and Verkle trees.",
-    image: "/images/projects/zkmarek-channel.jpg",
+    image: "/images/projects/zkmarek-blobs.jpg",
     url: "https://www.youtube.com/@zkmarek",
     stats: [
       { value: "1K+", label: "followers" },
